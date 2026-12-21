@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064B2E">
+  <meta name="description" content="Create and download your Doko Ina Mafita digital membership card. Your photo never leaves your phone.">
+  <title>Create your card | Doko Ina Mafita</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="card.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <img src="logo.svg" alt="" width="44" height="44">
+      <div>
+        <div class="brand-name">DOKO INA MAFITA</div>
+        <div class="brand-tag">Ilimi &bull; Taimako &bull; Ha&#599;in Kai</div>
+      </div>
+    </div>
+    <a class="back" href="../index.php">&larr; Back to home</a>
+  </div>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Digital Membership Card Generator</h1>
+      <p>Enter your details, add your photograph, check the live preview and download your membership card as a high-quality PNG image.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap layout">
+
+  <!-- FORM -->
+  <section class="panel" aria-labelledby="form-title">
+    <h2 id="form-title">Your details</h2>
+
+    <div class="field">
+      <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+      <input id="fullName" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Usaini Uba" aria-describedby="err-fullName">
+      <p class="err" id="err-fullName" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label for="photoInput">Profile photograph <span class="req" aria-hidden="true">*</span></label>
+      <input id="photoInput" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" aria-describedby="err-photo">
+      <label id="photoPick" class="dropzone" for="photoInput" tabindex="-1">
+        <strong>Tap to choose your photograph</strong>
+        <small>JPG, PNG or WEBP &middot; from your gallery or camera</small>
+      </label>
+      <p id="photoBusy" class="note" hidden>Preparing your photo&hellip;</p>
+      <div id="photoPanel" class="photo-panel" hidden>
+        <p class="file-name" id="photoName"></p>
+        <div class="row">
+          <label class="btn small light" for="photoInput">Change photo</label>
+          <button type="button" id="photoRemove" class="btn small danger">Remove</button>
+        </div>
+        <label for="zoom">Zoom</label>
+        <input id="zoom" type="range" min="1" max="3" step="0.05" value="1">
+        <label for="moveX">Move left / right</label>
+        <input id="moveX" type="range" min="0" max="100" step="1" value="50">
+        <label for="moveY">Move up / down</label>
+        <input id="moveY" type="range" min="0" max="100" step="1" value="30">
+      </div>
+      <p class="hint">Your photo stays on your phone. It is never uploaded.</p>
+      <p class="err" id="err-photo" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label for="stateName">State of residence</label>
+      <input id="stateName" type="text" readonly aria-readonly="true">
+    </div>
+
+    <div class="field">
+      <label for="lga">Local Government Area <span class="req" aria-hidden="true">*</span></label>
+      <select id="lga" aria-describedby="err-lga"><option value="">Select your LGA</option></select>
+      <p class="err" id="err-lga" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label for="ward">Ward <span class="req" aria-hidden="true">*</span></label>
+      <input id="ward" type="text" maxlength="60" placeholder="Type your ward" aria-describedby="err-ward">
+      <p class="err" id="err-ward" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label for="positionId">Position / membership category <span class="req" aria-hidden="true">*</span></label>
+      <select id="positionId" aria-describedby="err-positionId"><option value="">Select your position</option></select>
+      <p class="err" id="err-positionId" role="alert"></p>
+    </div>
+
+    <div class="field" id="customPositionWrap" hidden>
+      <label for="customPosition">Your position <span class="req" aria-hidden="true">*</span></label>
+      <input id="customPosition" type="text" maxlength="50" placeholder="Type your position" aria-describedby="err-customPosition">
+      <p class="err" id="err-customPosition" role="alert"></p>
+    </div>
+
+    <fieldset class="field">
+      <legend>Message at the bottom of the card</legend>
+      <div id="mottos"></div>
+      <div id="customFooterWrap" hidden>
+        <label for="customFooter">Your footer message</label>
+        <input id="customFooter" type="text" maxlength="80" aria-describedby="err-customFooter">
+        <p class="err" id="err-customFooter" role="alert"></p>
+      </div>
+    </fieldset>
+  </section>
+
+  <!-- PREVIEW + DOWNLOAD -->
+  <section class="side" id="preview" aria-labelledby="preview-title">
+    <div class="panel">
+      <h2 id="preview-title">Live preview</h2>
+      <canvas id="cardCanvas" width="1600" height="1008" role="img" aria-label="Your membership card preview"></canvas>
+      <p class="hint">The card updates as you type. The downloaded image is 1600 &times; 1008 pixels.</p>
+    </div>
+
+    <div class="panel">
+      <button type="button" id="downloadBtn" class="btn big">Download membership card</button>
+      <button type="button" id="resetBtn" class="btn light">Reset form</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div id="result" class="result" hidden>
+        <img id="resultImg" alt="Your finished membership card">
+        <p class="hint">If the download did not start, press and hold the picture above and choose &ldquo;Download image&rdquo; or &ldquo;Save image&rdquo;.</p>
+        <div class="row">
+          <a id="againLink" class="btn small light" href="#">Download again</a>
+          <a id="openLink" class="btn small light" href="#" target="_blank" rel="noopener noreferrer">Open image</a>
+          <button type="button" id="shareBtn" class="btn small light" hidden>Share / Save</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <section id="privacy" class="privacy">
+      <h2>Privacy notice</h2>
+      <p>Your photograph and details are processed only inside your own browser to create the card. Nothing is uploaded to a server, nothing is saved in a database, and no tracking tools are used. When you reset the form or close the page, the photograph is cleared from memory.</p>
+      <p> Official Verification Of Membership.</p>
+    </section>
+    <p class="copy">&copy; Doko Ina Mafita &middot; Ilimi &bull; Taimako &bull; Ha&#599;in Kai</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="card.js"></script>
+</body>
+</html>

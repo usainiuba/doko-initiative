@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Doko Ina Mafita",
+  "short_name": "Doko Ina Mafita",
+  "description": "Doko Ina Mafita community platform: reach the Chairman, get replies, notifications and answers.",
+  "start_url": "index.php?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#007b55",
+  "background_color": "#00462f",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "social"],
+  "icons": [
+    { "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/pwa/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "My Dashboard", "short_name": "Dashboard", "url": "login.php?redirect=dashboard.php",
+      "icons": [{ "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "FAQ", "short_name": "FAQ", "url": "faq.php",
+      "icons": [{ "src": "assets/pwa/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

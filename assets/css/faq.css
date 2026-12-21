@@ -1,0 +1,189 @@
+/* =====================================================
+   DOKO INA MAFITA - Public FAQ page animations (faq.php)
+   Load AFTER style.css. Requires <body class="faq-page">.
+===================================================== */
+
+/* ---------- Title + search entrance ---------- */
+body.faq-page .section-title { animation: faqRise .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+body.faq-page .section-title h2 { position: relative; display: inline-block; }
+body.faq-page .section-title h2::after {
+  content: ""; display: block; height: 3px; width: 64px; margin: 8px auto 0;
+  background: var(--green); border-radius: 3px;
+  animation: faqLine .8s .45s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+body.faq-page .faq-search { animation: faqRise .7s .12s cubic-bezier(.2, .8, .2, 1) backwards; }
+@keyframes faqRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes faqLine { from { width: 0; } to { width: 64px; } }
+
+/* ---------- Search box: magnifier icon + soft grow on focus ---------- */
+.faq-search input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23007b55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 16px center; background-size: 18px;
+  transition: transform .3s ease, border-color .25s ease, box-shadow .25s ease;
+}
+body.dark-mode .faq-search input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236ee7b7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+}
+.faq-search input:focus { transform: scale(1.02); }
+
+/* ---------- Questions ---------- */
+.faq-item { transition: border-color .3s ease, box-shadow .3s ease, transform .25s ease; }
+.faq-item:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, .08); }
+.faq-item.open { border-color: var(--green); box-shadow: 0 8px 22px rgba(0, 123, 85, .14); }
+body.dark-mode .faq-item.open { border-color: #34d399; box-shadow: 0 8px 22px rgba(0, 0, 0, .4); }
+
+.faq-question { transition: color .25s ease, background-color .25s ease; }
+.faq-question:hover { color: var(--green); }
+.faq-question:active { background: rgba(0, 123, 85, .06); }
+.faq-item.open .faq-question { color: var(--green); }
+body.dark-mode .faq-question:hover,
+body.dark-mode .faq-item.open .faq-question { color: #6ee7b7; }
+
+/* the answer text fades in after the box has started to open */
+.faq-answer p { opacity: 0; transform: translateY(-8px); transition: opacity .3s ease, transform .3s ease; }
+.faq-item.open .faq-answer p { opacity: 1; transform: none; transition-delay: .1s; }
+
+/* ---------- Scroll reveal (classes added by faq-anim.js) ---------- */
+.js-faq .faq-reveal {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity .6s cubic-bezier(.2, .8, .2, 1), transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+.js-faq .faq-reveal.in { opacity: 1; transform: none; }
+
+/* ---------- When search results come back / "no results" ---------- */
+.faq-item.faq-pop { animation: faqPop .4s cubic-bezier(.2, .8, .2, 1); }
+.faq-empty { animation: faqPop .4s ease; }
+@keyframes faqPop { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.faq-page .section-title, body.faq-page .section-title h2::after, body.faq-page .faq-search,
+  .faq-item.faq-pop, .faq-empty { animation: none !important; }
+  .js-faq .faq-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .faq-item, .faq-answer p, .faq-search input { transition: none !important; }
+  .faq-answer p { opacity: 1; transform: none; }
+}
+
+/* =====================================================
+   FAQ PAGE - menu icon (bars -> X), shining title, fog / mist
+===================================================== */
+
+/* ---------- Menu button: three bars turn into an X (green) ---------- */
+.menu-btn {
+  position: relative; width: 44px; height: 44px; padding: 0; font-size: 0;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.menu-btn .bar {
+  position: absolute; left: 10px; right: 10px; height: 3px; border-radius: 3px;
+  background: currentColor; pointer-events: none;
+  transition: transform .35s cubic-bezier(.65, 0, .35, 1), top .35s cubic-bezier(.65, 0, .35, 1), opacity .2s ease;
+}
+.menu-btn .bar:nth-child(1) { top: 14px; }
+.menu-btn .bar:nth-child(2) { top: 21px; }
+.menu-btn .bar:nth-child(3) { top: 28px; }
+.menu-btn.is-open .bar:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.menu-btn.is-open .bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.menu-btn.is-open .bar:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+.mobile-menu.show { animation: faqMenuIn .3s cubic-bezier(.2, .8, .2, 1) both; transform-origin: top right; }
+@keyframes faqMenuIn { from { opacity: 0; transform: translateY(-10px) scale(.96); } to { opacity: 1; transform: none; } }
+.mobile-menu.show > * { animation: faqMenuItem .35s ease both; }
+.mobile-menu.show > *:nth-child(1) { animation-delay: .04s; }
+.mobile-menu.show > *:nth-child(2) { animation-delay: .08s; }
+.mobile-menu.show > *:nth-child(3) { animation-delay: .12s; }
+.mobile-menu.show > *:nth-child(4) { animation-delay: .16s; }
+.mobile-menu.show > *:nth-child(5) { animation-delay: .20s; }
+.mobile-menu.show > *:nth-child(6) { animation-delay: .24s; }
+.mobile-menu.show > *:nth-child(n+7) { animation-delay: .28s; }
+@keyframes faqMenuItem { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+
+
+/* ---------- Shining multi-colour title ("Frequently Asked Questions") ---------- */
+body.faq-page .section-title h2 {
+  background-image: linear-gradient(100deg, #005f43 0%, #10b981 20%, #f5b700 38%, #10b981 55%, #0ea5a4 75%, #005f43 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(16, 185, 129, .28));
+  animation: faqShine 6s linear infinite, faqGlow 3s ease-in-out infinite alternate;
+}
+body.faq-page.dark-mode .section-title h2 {
+  background-image: linear-gradient(100deg, #6ee7b7 0%, #a7f3d0 20%, #fde68a 38%, #34d399 55%, #5eead4 75%, #6ee7b7 100%);
+  filter: drop-shadow(0 2px 10px rgba(110, 231, 183, .4));
+}
+@keyframes faqShine { to { background-position: 200% 0; } }
+@keyframes faqGlow {
+  from { filter: drop-shadow(0 2px 6px rgba(16, 185, 129, .20)); }
+  to   { filter: drop-shadow(0 4px 14px rgba(16, 185, 129, .50)); }
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  body.faq-page .section-title h2 { color: var(--green); -webkit-text-fill-color: currentColor; animation: none; filter: none; }
+}
+
+
+/* ---------- Fog / mist drifting behind the whole page ---------- */
+body.faq-page { --fog: 1; }
+
+/* let the mist show through the page section */
+body.faq-page .about-section,
+body.faq-page.dark-mode .about-section { background: transparent; }
+
+body.faq-page::before,
+body.faq-page::after {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  top: -10vh; left: -50vw; width: 200vw; height: 120vh;
+  opacity: var(--fog); will-change: transform;
+}
+body.faq-page::before {
+  background:
+    radial-gradient(ellipse 22% 18% at 15% 25%, rgba(148, 163, 184, .30), transparent 70%),
+    radial-gradient(ellipse 26% 20% at 48% 70%, rgba(110, 231, 183, .32), transparent 70%),
+    radial-gradient(ellipse 20% 16% at 80% 30%, rgba(253, 230, 138, .30), transparent 70%),
+    radial-gradient(ellipse 24% 18% at 95% 80%, rgba(148, 163, 184, .26), transparent 70%);
+  animation: faqFogA 45s ease-in-out infinite alternate;
+}
+body.faq-page::after {
+  background:
+    radial-gradient(ellipse 24% 18% at 25% 75%, rgba(147, 197, 253, .26), transparent 70%),
+    radial-gradient(ellipse 20% 16% at 55% 20%, rgba(167, 243, 208, .34), transparent 70%),
+    radial-gradient(ellipse 26% 20% at 85% 60%, rgba(148, 163, 184, .24), transparent 70%);
+  animation: faqFogB 60s ease-in-out infinite alternate;
+}
+body.faq-page.dark-mode::before {
+  background:
+    radial-gradient(ellipse 22% 18% at 15% 25%, rgba(148, 163, 184, .12), transparent 70%),
+    radial-gradient(ellipse 26% 20% at 48% 70%, rgba(110, 231, 183, .14), transparent 70%),
+    radial-gradient(ellipse 20% 16% at 80% 30%, rgba(253, 230, 138, .08), transparent 70%),
+    radial-gradient(ellipse 24% 18% at 95% 80%, rgba(148, 163, 184, .12), transparent 70%);
+}
+body.faq-page.dark-mode::after {
+  background:
+    radial-gradient(ellipse 24% 18% at 25% 75%, rgba(147, 197, 253, .10), transparent 70%),
+    radial-gradient(ellipse 20% 16% at 55% 20%, rgba(52, 211, 153, .14), transparent 70%),
+    radial-gradient(ellipse 26% 20% at 85% 60%, rgba(148, 163, 184, .10), transparent 70%);
+}
+@keyframes faqFogA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(25%, 4%, 0) scale(1.08); }
+}
+@keyframes faqFogB {
+  from { transform: translate3d(25%, 3%, 0) scale(1.05); }
+  to   { transform: translate3d(-2%, -3%, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.faq-page::before, body.faq-page::after,
+  body.faq-page .section-title h2, .mobile-menu.show, .mobile-menu.show > * { animation: none !important; }
+  .menu-btn .bar { transition: none !important; }
+    /* =====================================================
+   FAQ PAGE - slimmer green footer (copyright bar)
+   (append at the END of assets/css/faq.css)
+===================================================== */
+footer.site-footer { padding: 12px 16px; }
+footer.site-footer p { font-size: 13px; line-height: 1.45; }
+
+@media (max-width: 480px) {
+  footer.site-footer { padding: 10px 14px; }
+  footer.site-footer p { font-size: 12px; }
+}
+}

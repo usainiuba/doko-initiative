@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#007b55">
+<title>Offline | Doko Ina Mafita</title>
+<link rel="icon" href="assets/pwa/favicon-32.png">
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;
+    background:radial-gradient(circle at 50% 0,#009468 0,#00462f 70%);
+    display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+  body::before{content:"";position:fixed;inset:0;opacity:.07;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='white' stroke-width='1.5'%3E%3Crect x='16' y='16' width='48' height='48'/%3E%3Crect x='16' y='16' width='48' height='48' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E")}
+  main{position:relative;max-width:380px;width:100%}
+  img{width:96px;height:96px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  h1{font-size:22px;margin:22px 0 8px}
+  p{opacity:.9;line-height:1.5;font-size:15px}
+  .ha{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2)}
+  button{margin-top:26px;min-height:48px;padding:0 28px;border:0;border-radius:12px;
+    background:#f4c446;color:#3a2b00;font-size:16px;font-weight:700;cursor:pointer}
+  button:active{transform:scale(.98)}
+  .status{margin-top:16px;font-size:13px;opacity:.8;min-height:18px}
+</style>
+</head>
+<body>
+<main>
+  <img src="assets/pwa/icon-192.png" alt="Doko Ina Mafita">
+  <h1>You're currently offline.</h1>
+  <p>Some features require an internet connection.</p>
+  <div class="ha">
+    <p><strong>Ba ka kan intanet a yanzu.</strong></p>
+    <p>Wasu abubuwa suna bukatar haɗin intanet.</p>
+  </div>
+  <button type="button" id="retry">Try again / Sake gwadawa</button>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+</main>
+<script>
+(function () {
+  var s = document.getElementById('status');
+  function goBack() { location.reload(); }
+  document.getElementById('retry').addEventListener('click', function () {
+    s.textContent = navigator.onLine ? '…' : 'Still offline / Har yanzu babu intanet';
+    if (navigator.onLine) goBack();
+  });
+  // Recover automatically as soon as the connection returns.
+  window.addEventListener('online', goBack);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+/* =====================================================
+   DOKO INA MAFITA - Home page animations (index.php)
+   Loaded only on the home page. Works with the existing style.css.
+===================================================== */
+
+/* ---------- Header ---------- */
+header {
+  animation: dmHeaderIn .7s cubic-bezier(.2, .8, .2, 1) both;
+  transition: box-shadow .3s ease;
+}
+header.scrolled { box-shadow: 0 8px 26px rgba(0, 0, 0, .16); }
+@keyframes dmHeaderIn { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.logo img { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.logo:hover img { transform: rotate(-8deg) scale(1.1); }
+
+/* animated underline on menu links (not on the buttons) */
+.main-nav > a:not(.btn-outline):not(.btn-primary) { position: relative; }
+.main-nav > a:not(.btn-outline):not(.btn-primary)::after {
+  content: ""; position: absolute; left: 0; bottom: -5px; width: 100%; height: 2px;
+  background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+}
+.main-nav > a:not(.btn-outline):not(.btn-primary):hover::after { transform: scaleX(1); }
+
+/* ---------- Menu button: three bars that turn into an X ---------- */
+.menu-btn {
+  position: relative; width: 44px; height: 44px; padding: 0;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.menu-btn .bar {
+  position: absolute; left: 10px; right: 10px; height: 3px; border-radius: 3px;
+  background: currentColor; pointer-events: none;
+  transition: transform .35s cubic-bezier(.65, 0, .35, 1), top .35s cubic-bezier(.65, 0, .35, 1), opacity .2s ease;
+}
+.menu-btn .bar:nth-child(1) { top: 14px; }
+.menu-btn .bar:nth-child(2) { top: 21px; }
+.menu-btn .bar:nth-child(3) { top: 28px; }
+.menu-btn.is-open .bar:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.menu-btn.is-open .bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.menu-btn.is-open .bar:nth-child(3) { top: 21px; transform: rotate(-45deg); }
+
+/* mobile menu opens with a soft slide and its items follow one by one */
+.mobile-menu.show { animation: dmMenuIn .3s cubic-bezier(.2, .8, .2, 1) both; transform-origin: top right; }
+@keyframes dmMenuIn { from { opacity: 0; transform: translateY(-10px) scale(.96); } to { opacity: 1; transform: none; } }
+.mobile-menu.show > * { animation: dmItemIn .35s ease both; }
+.mobile-menu.show > *:nth-child(1)  { animation-delay: .04s; }
+.mobile-menu.show > *:nth-child(2)  { animation-delay: .08s; }
+.mobile-menu.show > *:nth-child(3)  { animation-delay: .12s; }
+.mobile-menu.show > *:nth-child(4)  { animation-delay: .16s; }
+.mobile-menu.show > *:nth-child(5)  { animation-delay: .20s; }
+.mobile-menu.show > *:nth-child(6)  { animation-delay: .24s; }
+.mobile-menu.show > *:nth-child(7)  { animation-delay: .28s; }
+.mobile-menu.show > *:nth-child(8)  { animation-delay: .32s; }
+.mobile-menu.show > *:nth-child(9)  { animation-delay: .36s; }
+.mobile-menu.show > *:nth-child(10) { animation-delay: .40s; }
+.mobile-menu.show > *:nth-child(n+11) { animation-delay: .44s; }
+@keyframes dmItemIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Hero ---------- */
+.hero { animation: dmHeroPan 24s ease-in-out infinite alternate; }
+@keyframes dmHeroPan { from { background-position: center 18%; } to { background-position: center 34%; } }
+.hero-content h1 { animation: dmFadeUp .9s .15s cubic-bezier(.2, .8, .2, 1) both; }
+.hero-content p { animation: dmFadeUp .9s .35s cubic-bezier(.2, .8, .2, 1) both; }
+.hero-buttons { animation: dmFadeUp .9s .6s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes dmFadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Buttons ---------- */
+.btn-primary, .btn-outline {
+  position: relative; overflow: hidden;
+  transition: transform .2s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+.btn-primary:hover, .btn-outline:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 0, 0, .18); }
+.btn-primary:active, .btn-outline:active { transform: translateY(0) scale(.97); box-shadow: none; }
+.dm-ripple {
+  position: absolute; border-radius: 50%; pointer-events: none; transform: scale(0);
+  background: rgba(255, 255, 255, .45); animation: dmRipple .6s ease-out forwards;
+}
+.btn-outline .dm-ripple { background: rgba(8, 116, 67, .25); }
+@keyframes dmRipple { to { transform: scale(1); opacity: 0; } }
+
+/* ---------- Scroll reveal (classes are added by home.js only) ---------- */
+.js-anim .reveal {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity .8s cubic-bezier(.2, .8, .2, 1), transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+.js-anim .reveal.reveal-zoom { transform: scale(.9) translateY(18px); }
+.js-anim .reveal.in { opacity: 1; transform: none; }
+
+/* section title gets an underline that grows */
+.section-title h2 { position: relative; display: inline-block; }
+.section-title h2::after {
+  content: ""; display: block; height: 3px; width: 0; margin: 8px auto 0; border-radius: 3px;
+  background: var(--green); transition: width .8s .25s cubic-bezier(.2, .8, .2, 1);
+}
+.section-title.seen h2::after { width: 64px; }
+
+/* ---------- Hover effects on cards, leaders, steps, gallery ---------- */
+.card .icon { display: inline-block; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.card:hover .icon { transform: translateY(-6px) scale(1.15) rotate(-4deg); }
+
+.leader { transition: transform .35s ease; }
+.leader:hover { transform: translateY(-6px); }
+.leader figure img { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.leader:hover figure img { transform: scale(1.08); }
+
+.step { transition: transform .35s ease, box-shadow .35s ease; }
+.step:hover { transform: translateY(-6px); }
+.step-number { transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.step:hover .step-number { transform: scale(1.12) rotate(8deg); }
+
+.contact-info p { transition: transform .25s ease; }
+.contact-info p:hover { transform: translateX(6px); }
+
+/* ---------- Live statistics ---------- */
+.stat-item { position: relative; }
+.stat-number { display: inline-block; font-variant-numeric: tabular-nums; }
+.stat-number.bump { animation: dmBump .8s ease; }
+@keyframes dmBump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.22); color: #F2D27A; }
+  100% { transform: scale(1); }
+}
+.live-dot { position: absolute; top: 4px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; }
+.live-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: #4ade80;
+  animation: dmPing 1.8s ease-out infinite;
+}
+@keyframes dmPing { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(3); opacity: 0; } }
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  header, .hero, .hero-content h1, .hero-content p, .hero-buttons,
+  .mobile-menu.show, .mobile-menu.show > *, .stat-number.bump, .live-dot::after { animation: none !important; }
+  .js-anim .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .menu-btn .bar, .card .icon, .leader, .leader figure img, .step, .step-number { transition: none !important; }
+}

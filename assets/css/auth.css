@@ -1,0 +1,141 @@
+/* =====================================================
+   DOKO INA MAFITA - Login / Registration animations
+   Load AFTER style.css. Works on login.php (and the
+   forgot / reset password pages, which share the layout).
+===================================================== */
+
+/* ---------- Animated background (soft floating glows) ---------- */
+.auth-section { position: relative; overflow: hidden; isolation: isolate; }
+.auth-section::before,
+.auth-section::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+}
+.auth-section::before {
+  width: 380px; height: 380px; top: -110px; left: -110px;
+  background: radial-gradient(circle, rgba(0, 123, 85, .26), transparent 70%);
+  animation: authFloatA 14s ease-in-out infinite alternate;
+}
+.auth-section::after {
+  width: 440px; height: 440px; bottom: -150px; right: -130px;
+  background: radial-gradient(circle, rgba(16, 185, 129, .22), transparent 70%);
+  animation: authFloatB 17s ease-in-out infinite alternate;
+}
+@keyframes authFloatA { from { transform: translate(0, 0) scale(1); } to { transform: translate(70px, 50px) scale(1.15); } }
+@keyframes authFloatB { from { transform: translate(0, 0) scale(1); } to { transform: translate(-60px, -40px) scale(1.12); } }
+
+/* ---------- Card entrance + moving accent bar ---------- */
+.auth-container {
+  position: relative; overflow: hidden;
+  animation: authCardIn .8s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+.auth-container::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #007b55, #34d399, #007b55);
+  background-size: 200% 100%; animation: authBar 4s linear infinite;
+}
+@keyframes authCardIn { from { opacity: 0; transform: translateY(36px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes authBar { from { background-position: 0 0; } to { background-position: -200% 0; } }
+
+/* titles, tabs and links appear one after another */
+.auth-container > :not(.form) { animation: authItemIn .6s cubic-bezier(.2, .8, .2, 1) backwards; }
+.auth-container > :nth-child(1) { animation-delay: .15s; }
+.auth-container > :nth-child(2) { animation-delay: .22s; }
+.auth-container > :nth-child(3) { animation-delay: .29s; }
+.auth-container > :nth-child(4) { animation-delay: .36s; }
+.auth-container > :nth-child(5) { animation-delay: .43s; }
+.auth-container > :nth-child(6) { animation-delay: .50s; }
+.auth-container > :nth-child(7) { animation-delay: .57s; }
+.auth-container > :nth-child(n+8) { animation-delay: .64s; }
+@keyframes authItemIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Switching between Login and Register ---------- */
+.form.active { animation: authFormIn .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.auth-container:not(.auth-ready) .form.active { animation-delay: .35s; }
+@keyframes authFormIn { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+
+/* fields of the visible form rise one by one */
+.form.active > * { animation: authItemIn .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.form.active > :nth-child(1) { animation-delay: .05s; }
+.form.active > :nth-child(2) { animation-delay: .09s; }
+.form.active > :nth-child(3) { animation-delay: .13s; }
+.form.active > :nth-child(4) { animation-delay: .17s; }
+.form.active > :nth-child(5) { animation-delay: .21s; }
+.form.active > :nth-child(6) { animation-delay: .25s; }
+.form.active > :nth-child(7) { animation-delay: .29s; }
+.form.active > :nth-child(8) { animation-delay: .33s; }
+.form.active > :nth-child(n+9) { animation-delay: .37s; }
+.auth-container:not(.auth-ready) .form.active > * { animation-delay: .5s; }
+
+.tab:active { transform: scale(.97); }
+
+/* ---------- Inputs ---------- */
+.auth-container input { transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+.auth-container input:focus { transform: translateY(-1px); }
+
+/* ---------- Error / success messages ---------- */
+.auth-container > .error {
+  animation: authItemIn .5s cubic-bezier(.2, .8, .2, 1) .25s backwards, authShake .55s ease .75s;
+}
+.auth-container > .success {
+  animation: authPop .55s cubic-bezier(.2, .8, .2, 1) .25s backwards;
+}
+@keyframes authShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(3px); }
+}
+@keyframes authPop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+
+/* ---------- Show / hide password button (created by auth.js) ---------- */
+.pw-wrap { position: relative; display: block; }
+.auth-container .pw-wrap input { padding-right: 48px; }
+.pw-toggle {
+  position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+  background: none; border: none; border-radius: 50%; color: #6b7280; cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+.pw-toggle:hover { color: var(--green); background: rgba(0, 123, 85, .1); }
+.pw-toggle svg { width: 20px; height: 20px; }
+.pw-toggle .eye-off { display: none; }
+.pw-toggle.is-visible .eye { display: none; }
+.pw-toggle.is-visible .eye-off { display: block; }
+
+/* ---------- Password strength meter (registration, created by auth.js) ---------- */
+.pw-meter { display: none; margin-top: 8px; text-align: left; }
+.pw-meter.show { display: block; animation: authItemIn .35s ease backwards; }
+.pw-meter-track { height: 6px; background: #e5e7eb; border-radius: 6px; overflow: hidden; }
+.pw-meter-bar {
+  display: block; width: 100%; height: 100%; border-radius: 6px;
+  background: #ef4444; transform: scaleX(0); transform-origin: left;
+  transition: transform .35s ease, background-color .35s ease;
+}
+.pw-meter[data-level="1"] .pw-meter-bar { transform: scaleX(.25); background: #ef4444; }
+.pw-meter[data-level="2"] .pw-meter-bar { transform: scaleX(.5); background: #f59e0b; }
+.pw-meter[data-level="3"] .pw-meter-bar { transform: scaleX(.75); background: #65a30d; }
+.pw-meter[data-level="4"] .pw-meter-bar { transform: scaleX(1); background: #007b55; }
+.pw-meter-text { margin-top: 4px; font-size: 12px; font-weight: 600; color: #6b7280; }
+
+/* ---------- Submit button: ripple + loading spinner ---------- */
+.btn-primary.full { position: relative; overflow: hidden; }
+.auth-ripple {
+  position: absolute; border-radius: 50%; pointer-events: none; transform: scale(0);
+  background: rgba(255, 255, 255, .45); animation: authRipple .6s ease-out forwards;
+}
+@keyframes authRipple { to { transform: scale(1); opacity: 0; } }
+.btn-primary.full.is-loading { color: transparent; pointer-events: none; }
+.btn-primary.full.is-loading::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+  border: 3px solid rgba(255, 255, 255, .4); border-top-color: #fff; border-radius: 50%;
+  animation: authSpin .7s linear infinite;
+}
+@keyframes authSpin { to { transform: rotate(360deg); } }
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .auth-section::before, .auth-section::after, .auth-container, .auth-container::before,
+  .auth-container > *, .form.active, .form.active > *, .pw-meter.show { animation: none !important; }
+  .auth-container input, .pw-meter-bar { transition: none !important; }
+}

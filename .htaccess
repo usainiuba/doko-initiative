@@ -1,0 +1,35 @@
+# =====================================================
+# DOKO INA MAFITA — Web access protection
+# =====================================================
+
+# Never allow the environment file to be requested directly,
+# regardless of how the server is configured to handle .env
+# (some misconfigured servers serve unknown extensions as plain text).
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
+# Block direct access to composer's own metadata files if present.
+<FilesMatch "^(composer\.json|composer\.lock)$">
+    Require all denied
+</FilesMatch>
+
+# Never allow SQL dumps to be downloaded directly.
+<FilesMatch "\.sql$">
+    Require all denied
+</FilesMatch>
+
+# =====================================================
+# PWA support (additive)
+# =====================================================
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+</IfModule>
+
+# The service worker and manifest must always be re-checked so that
+# a new deployment is detected promptly (no stale app shell).
+<IfModule mod_headers.c>
+    <FilesMatch "^(service-worker\.js|manifest\.json|offline\.html)$">
+        Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+    </FilesMatch>
+</IfModule>
